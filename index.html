@@ -22,6 +22,10 @@
             padding: 0;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background-color: var(--darkbg);
             color: var(--text-main);
@@ -101,13 +105,13 @@
         /* Hero */
         .hero {
             text-align: center;
-            padding: 60px 20px 40px;
+            padding: 50px 20px 30px;
         }
 
         .hero h1 {
             font-size: clamp(2rem, 4vw, 3rem);
             font-weight: 800;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             line-height: 1.2;
         }
 
@@ -119,7 +123,109 @@
             color: var(--text-muted);
             max-width: 650px;
             margin: 0 auto;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
+        }
+
+        /* Section Headings */
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: "";
+            display: inline-block;
+            width: 5px;
+            height: 24px;
+            background-color: var(--accent);
+            border-radius: 4px;
+        }
+
+        /* Friss kiadások szekció */
+        .releases-section {
+            padding: 30px 0 40px;
+        }
+
+        .releases-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 16px;
+        }
+
+        .release-item {
+            background-color: var(--cardbg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: border-color 0.2s, transform 0.2s;
+            cursor: pointer;
+        }
+
+        .release-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .release-thumb {
+            width: 76px;
+            height: 76px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+            background-color: #0f172a;
+        }
+
+        .release-info {
+            flex-grow: 1;
+            min-width: 0;
+        }
+
+        .release-date {
+            font-size: 0.75rem;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .release-anime {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .release-ep {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .release-translator {
+            display: inline-block;
+            font-size: 0.72rem;
+            background-color: rgba(15, 23, 42, 0.7);
+            color: #cbd5e1;
+            padding: 2px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
         }
 
         /* Filters */
@@ -132,8 +238,7 @@
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
-            margin-bottom: 32px;
-            justify-content: center;
+            margin-bottom: 28px;
         }
 
         .filter-btn {
@@ -159,7 +264,7 @@
             border-color: var(--accent);
         }
 
-        /* Grid */
+        /* Projects Grid */
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -182,18 +287,30 @@
             border-color: rgba(139, 92, 246, 0.5);
         }
 
-        .card-banner {
-            height: 170px;
+        .card-banner-wrapper {
             position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            text-align: center;
-            font-weight: 800;
-            font-size: 1.3rem;
-            color: rgba(255, 255, 255, 0.9);
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            height: 185px;
+            width: 100%;
+            overflow: hidden;
+            background-color: #0b1120;
+        }
+
+        .card-banner-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .card:hover .card-banner-img {
+            transform: scale(1.06);
+        }
+
+        .card-banner-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.2) 55%, rgba(0, 0, 0, 0.3) 100%);
         }
 
         .badge {
@@ -204,29 +321,30 @@
             font-weight: 700;
             padding: 4px 10px;
             border-radius: 999px;
-            text-shadow: none;
+            backdrop-filter: blur(6px);
+            z-index: 2;
         }
 
         .badge-befejezett {
-            background-color: rgba(16, 185, 129, 0.2);
+            background-color: rgba(16, 185, 129, 0.25);
             color: #6ee7b7;
-            border: 1px solid rgba(16, 185, 129, 0.4);
+            border: 1px solid rgba(16, 185, 129, 0.5);
         }
 
         .badge-folyamatban {
-            background-color: rgba(245, 158, 11, 0.2);
+            background-color: rgba(245, 158, 11, 0.25);
             color: #fcd34d;
-            border: 1px solid rgba(245, 158, 11, 0.4);
+            border: 1px solid rgba(245, 158, 11, 0.5);
         }
 
         .badge-tervezett {
-            background-color: rgba(14, 165, 233, 0.2);
+            background-color: rgba(14, 165, 233, 0.25);
             color: #7dd3fc;
-            border: 1px solid rgba(14, 165, 233, 0.4);
+            border: 1px solid rgba(14, 165, 233, 0.5);
         }
 
         .card-body {
-            padding: 20px;
+            padding: 18px 20px 20px;
         }
 
         .genre {
@@ -312,8 +430,8 @@
         .modal-backdrop {
             position: fixed;
             inset: 0;
-            background-color: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(4px);
+            background-color: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(5px);
             display: none;
             align-items: center;
             justify-content: center;
@@ -329,28 +447,44 @@
             background-color: var(--cardbg);
             border: 1px solid var(--border);
             border-radius: 16px;
-            max-width: 600px;
+            max-width: 650px;
             width: 100%;
             max-height: 90vh;
             overflow-y: auto;
-            padding: 28px;
             position: relative;
+        }
+
+        .modal-banner {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .modal-inner {
+            padding: 24px 28px 28px;
         }
 
         .modal-close {
             position: absolute;
-            top: 16px;
-            right: 20px;
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            font-size: 1.8rem;
+            top: 14px;
+            right: 16px;
+            background-color: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 1.4rem;
             cursor: pointer;
-            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
         }
 
         .modal-close:hover {
-            color: #ffffff;
+            background-color: var(--accent);
         }
 
         .modal-badge {
@@ -359,12 +493,12 @@
             font-weight: 700;
             padding: 4px 10px;
             border-radius: 999px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .modal h2 {
             font-size: 1.6rem;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
         }
 
         .modal-meta {
@@ -429,7 +563,7 @@
             <a href="#" class="logo">NEKO<span>SUB</span></a>
             <nav>
                 <a href="#projektek">Projektek</a>
-                <a href="#rolunk">Rólunk</a>
+                <a href="#friss-kiadasok">Friss kiadások</a>
                 <a href="#discord" class="btn-discord" onclick="alert('Ide írd be a saját Discord szervered meghívó linkjét!'); return false;">Discord</a>
             </nav>
         </div>
@@ -440,7 +574,20 @@
         <p>Üdvözlünk a csapatunk oldalán! Itt találod a legújabb megjelenéseinket, a folyamatban lévő fordítások állapotát és a kész csomagokat.</p>
     </section>
 
+    <!-- FRISS KIADÁSOK SZEKCIÓ -->
+    <section id="friss-kiadasok" class="releases-section container">
+        <div class="section-header">
+            <h2 class="section-title">Friss kiadások</h2>
+        </div>
+        <div id="releases-list" class="releases-list"></div>
+    </section>
+
+    <!-- PROJEKTEK SZEKCIÓ -->
     <main id="projektek" class="container">
+        <div class="section-header">
+            <h2 class="section-title">Projektek</h2>
+        </div>
+
         <div class="filters">
             <button class="filter-btn active" onclick="filterProjects('all', this)">Összes</button>
             <button class="filter-btn" onclick="filterProjects('folyamatban', this)">Folyamatban</button>
@@ -451,13 +598,13 @@
         <div id="projects-grid" class="projects-grid"></div>
     </main>
 
-    <footer id="rolunk">
+    <footer>
         <div class="container">
-            <p>A feliratok kizárólag otthoni, nem kereskedelmi célú felhasználásra készültek.</p>
-            <p>&copy; 2027 NekoSub Fansub. Minden jog fenntartva.</p>
+            <p>&copy; 2027 NekoSub Fansub &bull; A feliratok kizárólag otthoni, nem kereskedelmi célú felhasználásra készültek.</p>
         </div>
     </footer>
 
+    <!-- FELUGRÓ ADATLAP ABLAK -->
     <div id="project-modal" class="modal-backdrop">
         <div class="modal">
             <button class="modal-close" onclick="closeModal()">&times;</button>
@@ -466,15 +613,45 @@
     </div>
 
     <script>
-        // ==========================================
-        // 1. PROJEKTEK ADATAI (Itt szerkesztheted)
-        // ==========================================
+        // ========================================================
+        // 1. FRISS KIADÁSOK LISTÁJA (Itt add meg az új részeket!)
+        // ========================================================
+        const latestReleases = [
+            {
+                projectId: 2,
+                date: "2027. 01. 01.",
+                animeTitle: "Solo Leveling - 2. évad",
+                episodeInfo: "08. rész magyar felirattal elérhető!",
+                translator: "Fordító: Ryu",
+                banner: "https://images.unsplash.com/photo-1618336753974-aae8e04506aa?auto=format&fit=crop&w=400&q=80"
+            },
+            {
+                projectId: 1,
+                date: "2026. 12. 30.",
+                animeTitle: "Frieren: Beyond Journey's End",
+                episodeInfo: "28. rész (Befejező epizód) + Teljes évadcsomag!",
+                translator: "Fordító: Kaito",
+                banner: "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=400&q=80"
+            },
+            {
+                projectId: 3,
+                date: "2026. 12. 28.",
+                animeTitle: "Apothecary Diaries - 2. évad",
+                episodeInfo: "01. rész felirata megjelent!",
+                translator: "Fordító: Sakura",
+                banner: "https://images.unsplash.com/photo-1541562232579-512a21360020?auto=format&fit=crop&w=400&q=80"
+            }
+        ];
+
+        // ========================================================
+        // 2. PROJEKTEK ADATAI (A 'banner' mezőbe írd a kép linkjét!)
+        // ========================================================
         const projectsData = [
             {
                 id: 1,
                 title: "Frieren: Beyond Journey's End",
                 status: "befejezett",
-                gradient: "linear-gradient(135deg, #065f46 0%, #1e3a8a 100%)",
+                banner: "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=800&q=80",
                 episodes: "28 / 28 rész",
                 progress: "100% kész (Befejezett)",
                 genre: "Fantasy, Kaland, Dráma",
@@ -490,7 +667,7 @@
                 id: 2,
                 title: "Solo Leveling - 2. évad",
                 status: "folyamatban",
-                gradient: "linear-gradient(135deg, #4c1d95 0%, #1e1b4b 100%)",
+                banner: "https://images.unsplash.com/photo-1618336753974-aae8e04506aa?auto=format&fit=crop&w=800&q=80",
                 episodes: "8 / 13 rész",
                 progress: "9. rész: Fordítás 80%, Lektorálás 0%",
                 genre: "Akció, Fantasy, Shounen",
@@ -505,7 +682,7 @@
                 id: 3,
                 title: "Apothecary Diaries - 2. évad",
                 status: "tervezett",
-                gradient: "linear-gradient(135deg, #9a3412 0%, #451a03 100%)",
+                banner: "https://images.unsplash.com/photo-1541562232579-512a21360020?auto=format&fit=crop&w=800&q=80",
                 episodes: "0 / 24 rész",
                 progress: "Megjelenés: Hamarosan",
                 genre: "Rejtély, Történelmi, Dráma",
@@ -515,9 +692,10 @@
             }
         ];
 
-        // ==========================================
-        // 2. OLDAL LOGIKA
-        // ==========================================
+        // ========================================================
+        // 3. OLDAL LOGIKA
+        // ========================================================
+        const releasesContainer = document.getElementById('releases-list');
         const grid = document.getElementById('projects-grid');
         const modalBackdrop = document.getElementById('project-modal');
         const modalContent = document.getElementById('modal-content');
@@ -527,6 +705,25 @@
             befejezett: { text: "Befejezett", class: "badge-befejezett" },
             tervezett: { text: "Tervezett", class: "badge-tervezett" }
         };
+
+        function renderReleases() {
+            releasesContainer.innerHTML = '';
+            latestReleases.forEach(item => {
+                const el = document.createElement('div');
+                el.className = 'release-item';
+                el.onclick = () => openModal(item.projectId);
+                el.innerHTML = `
+                    <img src="${item.banner}" alt="${item.animeTitle}" class="release-thumb">
+                    <div class="release-info">
+                        <div class="release-date">${item.date}</div>
+                        <div class="release-anime">${item.animeTitle}</div>
+                        <div class="release-ep">${item.episodeInfo}</div>
+                        <span class="release-translator">${item.translator}</span>
+                    </div>
+                `;
+                releasesContainer.appendChild(el);
+            });
+        }
 
         function renderProjects(filter = 'all') {
             grid.innerHTML = '';
@@ -540,8 +737,9 @@
                 card.className = 'card';
                 card.innerHTML = `
                     <div>
-                        <div class="card-banner" style="background: ${project.gradient};">
-                            <span>${project.title}</span>
+                        <div class="card-banner-wrapper">
+                            <img src="${project.banner}" alt="${project.title}" class="card-banner-img">
+                            <div class="card-banner-overlay"></div>
                             <span class="badge ${statusInfo.class}">${statusInfo.text}</span>
                         </div>
                         <div class="card-body">
@@ -582,17 +780,20 @@
             }
 
             modalContent.innerHTML = `
-                <span class="modal-badge ${statusInfo.class}">${statusInfo.text}</span>
-                <h2>${project.title}</h2>
-                <div class="modal-meta">
-                    <p><strong>Műfaj:</strong> ${project.genre}</p>
-                    <p><strong>Stáb:</strong> ${project.staff}</p>
-                    <p><strong>Állapot:</strong> ${project.progress} (${project.episodes})</p>
+                <img src="${project.banner}" alt="${project.title}" class="modal-banner">
+                <div class="modal-inner">
+                    <span class="modal-badge ${statusInfo.class}">${statusInfo.text}</span>
+                    <h2>${project.title}</h2>
+                    <div class="modal-meta">
+                        <p><strong>Műfaj:</strong> ${project.genre}</p>
+                        <p><strong>Stáb:</strong> ${project.staff}</p>
+                        <p><strong>Állapot:</strong> ${project.progress} (${project.episodes})</p>
+                    </div>
+                    <div class="modal-section-title">Ismertető</div>
+                    <p class="modal-synopsis">${project.synopsis}</p>
+                    <div class="modal-section-title">Letöltések és Megtekintés</div>
+                    ${linksHtml}
                 </div>
-                <div class="modal-section-title">Ismertető</div>
-                <p class="modal-synopsis">${project.synopsis}</p>
-                <div class="modal-section-title">Letöltések és Megtekintés</div>
-                ${linksHtml}
             `;
 
             modalBackdrop.classList.add('open');
@@ -606,6 +807,7 @@
             if (e.target === modalBackdrop) closeModal();
         });
 
+        renderReleases();
         renderProjects();
     </script>
 </body>
